@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menapak dalam Ragu | Blog Laila</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fff;
+      --soft: #f1f5f9;
+      --line: #e2e8f0;
+      --head: #0f172a;
+      --text: #334155;
+      --muted: #5b6b82;
+      --blue: #38bdf8;
+      --link: #0369a1;
+
+      --c1b: #e0f2fe;  --c1: #0369a1;
+      --c2b: #fef3c7;  --c2: #a14308;
+      --c3b: #d1fae5;  --c3: #036c4e;
+      --c4b: #ffe4e6;  --c4: #be123c;
+      --c5b: #ede9fe;  --c5: #6d28d9;
+      --c6b: #cffafe;  --c6: #0e6680;
+      --c7b: #ffecfd;  --c7:#e4e4e4;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1020;
+      --soft: #151d31;
+      --line: #26324a;
+      --head: #f8fafc;
+      --text: #cbd5e1;
+      --muted: #94a3b8;
+      --link: #7dd3fc;
+
+      --c1b: #0c4a6e;  --c1: #bae6fd;
+      --c2b: #5c3a0a;  --c2: #fde68a;
+      --c3b: #064e3b;  --c3: #a7f3d0;
+      --c4b: #6b1430;  --c4: #fecdd3;
+      --c5b: #3b2175;  --c5: #ddd6fe;
+      --c6b: #134e5e;  --c6: #a5f3fc;
+      --c7b: #ffecfd;  --c7:#e4e4e4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font: 18px/1.85 'Plus Jakarta Sans', system-ui, sans-serif;
+      transition: background .3s, color .3s;
+    }
+
+    main {
+      max-width: 880px;
+      margin: auto;
+      padding: 52px clamp(28px, 7vw, 64px);
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--head);
+      letter-spacing: -.02em;
+    }
+
+    h1 {
+      font-size: clamp(32px, 6vw, 48px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 26px 0 20px;
+    }
+
+    h2 {
+      font-size: clamp(26px, 5vw, 32px);
+      line-height: 1.35;
+      margin: 14px 0 4px;
+    }
+
+    h3 {
+      font-size: 23px;
+      margin: 34px 0 12px;
+    }
+
+    p {
+      margin-bottom: 18px;
+    }
+
+    strong {
+      color: var(--head);
+    }
+
+    code {
+      font: 15px 'JetBrains Mono', monospace;
+      background: var(--c1b);
+      color: var(--c1);
+      border-radius: 6px;
+      padding: 3px 8px;
+    }
+
+    /* ========== 4. Bar progres dan menu atas ========== */
+    #bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 4px;
+      background: var(--blue);
+      z-index: 10;
+    }
+
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px clamp(24px, 5vw, 56px);
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      font: 700 22px 'JetBrains Mono', monospace;
+      color: var(--head);
+    }
+
+    .logo b {
+      color: var(--blue);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--link);
+      background: var(--c1b);
+      border: 1px solid var(--blue);
+      border-radius: 30px;
+      padding: 3px 16px;
+    }
+
+    .badge::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue);
+      margin-right: 7px;
+      vertical-align: middle;
+    }
+
+    #tema {
+      font: 600 14px 'Plus Jakarta Sans', sans-serif;
+      color: var(--head);
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 16px;
+      cursor: pointer;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.6;
+      padding: 6px 15px;
+      border-radius: 8px;
+    }
+
+    .w1 { background: var(--c1b); color: var(--c1); }
+    .w2 { background: var(--c2b); color: var(--c2); }
+    .w3 { background: var(--c3b); color: var(--c3); }
+    .w4 { background: var(--c4b); color: var(--c4); }
+    .w5 { background: var(--c5b); color: var(--c5); }
+    .w6 { background: var(--c6b); color: var(--c6); }
+    .w7 { background: var(--c7b); color: var(--c7); }
+
+
+    .lead {
+      font-size: clamp(18px, 3vw, 22px);
+      color: var(--muted);
+    }
+
+    .profil {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      border-block: 1px solid var(--line);
+      padding: 24px 0;
+      margin: 36px 0;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #0f172a;
+      font: 700 19px 'JetBrains Mono', monospace;
+    }
+
+    .profil div {
+      flex: 1;
+      min-width: 180px;
+      line-height: 1.5;
+    }
+
+    .profil strong {
+      display: block;
+      color: var(--head);
+    }
+
+    .profil small {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .baca {
+      margin-left: auto;
+      font: 14px 'JetBrains Mono', monospace;
+      color: var(--muted);
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 15px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    nav a {
+      text-decoration: none;
+    }
+
+    article {
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 90px;
+    }
+
+    #bab1 { --aksen: var(--c1); --aksen-b: var(--c1b); }
+    #bab2 { --aksen: var(--c2); --aksen-b: var(--c2b); }
+    #bab3 { --aksen: var(--c3); --aksen-b: var(--c3b); }
+    #bab4 { --aksen: var(--c4); --aksen-b: var(--c4b); }
+    #bab5 { --aksen: var(--c5); --aksen-b: var(--c5b); }
+    #bab6 { --aksen: var(--c6); --aksen-b: var(--c6b); }
+    #color7{ --aksen: var(--c7); --aksen-b: var(--c7b); }
+
+    .sub {
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    blockquote {
+      font-size: 20px;
+      font-style: italic;
+      color: var(--head);
+      background: var(--aksen-b);
+      border-left: 5px solid var(--aksen);
+      border-radius: 0 14px 14px 0;
+      padding: 28px clamp(20px, 5vw, 40px);
+      margin: 30px 0;
+    }
+
+    blockquote2 {
+      font-size: 20px;
+      font-style: Plus Jakarta Sans;
+      color: var(--head);
+      background: var(--c7b);
+      border-left: 5px solid var;
+      border-radius: 14px 14px 14px 14px;
+      padding: 28px clamp(20px, 5vw, 40px);
+      margin: 30px 0;
+    }
+
+    .daftar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 8px 0 28px;
+      list-style: none;
+      counter-reset: poin;
+    }
+
+    .daftar li {
+      counter-increment: poin;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 22px;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--head);
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      transition: border-color .2s, transform .2s;
+    }
+
+    .daftar li::before {
+      content: counter(poin, decimal-leading-zero);
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font: 700 14px 'JetBrains Mono', monospace;
+      background: var(--aksen-b);
+      color: var(--aksen);
+    }
+
+    .daftar li:hover {
+      border-color: var(--aksen);
+      transform: translateX(4px);
+    }
+
+    /* ========== 8. Catatan, pantun, dan footer ========== */
+    .note {
+      font-size: 15px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px 22px;
+    }
+
+    .note a {
+      color: var(--link);
+    }
+
+    .kata-kata {
+      text-align: center;
+      font-style: italic;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 32px 28px;
+      margin-top: 56px;
+    }
+
+    .kata-kata span {
+      display: block;
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 16px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding: 44px clamp(28px, 7vw, 64px);
+    }
+
+    footer .penutup {
+      max-width: 600px;
+      margin: 0 auto 16px;
+      font-size: 20px;
+      font-style: italic;
+      color: var(--head);
+    }
+
+    footer .penulis {
+      margin-top: 18px;
+      font-size: 15px;
+    }
+
+    @media (max-width: 560px) {
+      body { font-size: 17px; }
+      .badge,
+      .titik { display: none; }
+      .baca { margin-left: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      body,
+      .daftar li { transition: none; }
+      .daftar li:hover { transform: none; }
+    }
+
+    /* Bagian ujung */
+    .pelajaran {
+      margin-top: 48px;
+    }
+
+    .pelajaran h3 {
+      text-wrap: balance;
+      margin: 0 0 20px;
+      text-align: center;
+      font-size: clamp(22px, 4vw, 28px);
+      line-height: 1.4;
+    }
+
+    .pelajaran h3::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 4px;
+      margin: 12px auto 0;
+      border-radius: 4px;
+      background: var(--blue);
+    }
+
+    .pelajaran ol {
+      display: grid;
+      gap: 14px;
+      list-style: none;
+    }
+
+    .pelajaran li {
+      padding: 20px 24px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--aksen);
+      border-radius: 12px;
+    }
+
+    .pelajaran li:nth-child(1) { --aksen: var(--c1); }
+    .pelajaran li:nth-child(2) { --aksen: var(--c3); }
+    .pelajaran li:nth-child(3) { --aksen: var(--c5); }
+
+    .pelajaran li strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--aksen);
+    }
+
+    .kata-kata {
+      border: 0;
+      margin-top: 56px;
+      padding: 40px clamp(24px, 5vw, 48px);
+      text-align: center;
+      font-style: italic;
+      color: var(--head);
+      background: var(--c1b);
+      border-radius: 16px;
+    }
+
+    .kata-kata .sorot {
+      max-width: 560px;
+      margin: 24px auto 0;
+      font-size: clamp(20px, 3.5vw, 24px);
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .kata-kata span {
+      display: block;
+      margin-top: 18px;
+      font-size: 14px;
+      font-style: normal;
+      color: var(--c1);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="bar"></div>
+  <!-- Menu atas -->
+  <div class="top">
+    <div class="logo">DevLog<b>/&gt;</b></div>
+    <div class="actions"><span class="badge">Public Post</span><button id="tema" type="button">Mode Gelap</button></div>
+  </div>
+  <!-- Isi blog -->
+  <main>
+    <div class="tags">
+      <span class="tag w1">Teknik Informatika</span>
+      <span class="tag w2">Refleksi</span>
+      <span class="tag w3">Perjalanan Belajar</span>
+      <span class="titik">&bull;</span>
+      <span>28 November 2026</span>
+    </div>
+    <h1>Menapak dalam Ragu, Namun tetap mencoba untuk Bertumbuh</h1>
+    <p class="lead">Tentang langkah yang sempat bimbang, jatuh yang berulang kali, dan harapan yang tidak pernah padam.</p>
+    <div class="profil">
+      <span class="avatar">L</span>
+      <div>
+        <strong>Laila R</strong>
+        <small>Mahasiswi Teknik Informatika, UTB</small>
+      </div>
+      <span class="baca">6 mnt baca &bull; 1001 kata</span>
+    </div>
+    <nav>
+      <a class="tag w1" href="#bab1">Sebelum Kuliah</a>
+      <a class="tag w2" href="#bab2">Awal Kuliah</a>
+      <a class="tag w3" href="#bab3">Adaptasi</a>
+      <a class="tag w4" href="#bab4">Kesalahan</a>
+      <a class="tag w5" href="#bab5">Mulai Kembali</a>
+      <a class="tag w6" href="#bab6">Informatika</a>
+    </nav>
+    <p>Hai, saya <strong>Laila</strong>. Ini bukan kisah tentang orang yang serba bisa. Ini kisah tentang saya, yang belajar pelan-pelan, jatuh berkali-kali, lalu mencoba untuk berdiri lagi.</p>
+
+    <!-- BAB 1-->
+    <article id="bab1">
+      <span class="tag w1">Bab 1 · Sebelum Kuliah</span>
+      <h2>Di Persimpangan Bakti dan Mimpi</h2>
+      <div class="sub">Antara membantu keluarga dan menumbuhkan diri.</div>
+      <p>Awalnya saya tidak berniat melanjutkan pendidikan. Saya hanya ingin bekerja sambil membantu orang tua menafkahi keluarga. Saya tahu, ekonomi keluarga kami tidak cukup mampu untuk membiayai kuliah saya.</p>
+      <p>Namun, ketika saya mencoba bekerja, saya melihat orang-orang yang lancar berbicara, mahir dalam pekerjaan, dan mampu bersikap dewasa. Sedangkan saya? Saya pemalu, dan sampai saat ini pun belum bisa bersikap dewasa.</p>
+      <p>Saya sering melihat para sarjana yang mampu bersikap dewasa dan fasih dalam berbicara. Dari sanalah saya memutuskan untuk berkuliah. Saya ingin tumbuh dewasa dan lancar berbicara kepada siapa pun.</p>
+      <p>Tidak hanya itu, saya juga memiliki alasan untuk menggapai mimpi pergi ke Jepang dan belajar tentang bagimana cara teknologi bekerja. Saya merasa diri saya dan keluarga tidak mampu mengikuti perubahan teknologi dari zaman ke zaman. Dalam bahasa gaulnya "Gaptek" lah, ya. Saya juga merasa bahwa Jepang cocok bagi pemalu seperti saya.</p>
+      <blockquote>Mimpi itu mulanya serupa pelita kecil di ujung malam. Namun, cahayanya cukup untuk menuntun langkah pertama.</blockquote>
+    </article>
+
+    <!-- BAB 2-->
+    <article id="bab2">
+      <span class="tag w2">Bab 2 · Awal Kuliah</span>
+      <h2>Merantau ke Kota Harapan</h2>
+      <div class="sub">Meninggalkan rumah dengan penuh harapan.</div>
+      <p>Akhirnya saya mendaftar di Universitas Teknologi Bandung (UTB), dibantu seorang guru dari sekolah lain, yaitu guru teman saya. Saya memilih kampus ini karena saya pikir di sini ada program kerja ke Jepang. Saat itu, semangat saya menyala-nyala. Disini juga terdapat jurusan yang mengarah ke teknologi, yaitu Teknik Informatika.</p>
+      <p>Karena UTB berada di Bandung, saya memutuskan untuk merantau. Awalnya restu keluarga sulit didapat. Namun, karena saya keras kepala, akhirnya saya diizinkan, dengan satu pesan "harus bisa menjaga diri".</p>
+      <p>Saya memilih jurusan Teknik Informatika dengan harapan bisa belajar <code>hacking</code> dan memahami cara kerja teknologi. Di awal perkuliahan ada ospek, istilah yang terdengar asing bagi saya. Saya sama sekali tidak tahu seperti apa dunia kuliah. Tentang jurusan saya sendiri pun, saya hanya tahu bahwa di sini kita bisa belajar membuat program, bahkan melakukan <code>hacking</code>. Namun, saya hanya berjalan mengikuti arus yang entah membawa kemana.</p>
+    </article>
+
+    <!-- BAB 3-->
+    <article id="bab3">
+      <span class="tag w3">Bab 3 · Adaptasi</span>
+      <h2>Menjadi Asing di Dunia Baru</h2>
+      <div class="sub">Langkah demi langkah yang menjadi pengalaman.</div>
+      <p>Setelah perkuliahan dimulai, saya sangat sulit beradaptasi karena beberapa hal:</p>
+      <ul class="daftar">
+        <li>Saya asing dengan teknologi</li>
+        <li>Saya tidak memiliki teman</li>
+        <li>Saya tidak memiliki laptop</li>
+        <li>Saya asing dengan pelajaran di jurusan ini</li>
+      </ul>
+      <p>Saya pikir kuliah itu mudah asalkan mengikuti arahan dosen dan memahami materi. Ternyata saya salah. Melakukan semuanya sendirian begitu sulit ya? Bahkan memikirkan untuk bertahan saja rasanya tidak mungkin. Sampai akhirnya, saya sempat <em>drop</em>, namun hanya sebatas sakit dan stres.</p>
+      <p>Biarpun begitu saya tidak menyerah, karena saya tahu impian saya besar. Saya memutuskan untuk bangkit. Saya mulai meminjam laptop teman saat <em>deadline</em> sudah dekat yaitu setiap <em>weekend</em> agar tidak mengganggunya. Saya juga bertanya kepada teman sekelas saya mengenai tugas dari dosen. Saya terus bertahan. Bahkan, ketika saya tidak berdaya dan tidak mengerti, saya akan nekat memikirkan caranya sekalipun memakai AI agar tugas saya tidak tertinggal.</p>
+      <blockquote>Bertahan tidak selalu tampak hebat. Kadang ia hanya berupa keberanian untuk memulai dan menyelesaikan.</blockquote>
+    </article>
+
+    <!-- BAB 4-->
+    <article id="bab4">
+      <span class="tag w4">Bab 4 · Kesalahan</span>
+      <h2>Ketika Sandaran Harus Dilepaskan</h2>
+      <div class="sub">Pelajaran berharga dari seseorang yang berharga.</div>
+      <p>Setelah mulai beradaptasi, saya bersemangat lagi untuk belajar. Dulu saya tidak punya teman untuk bertanya atau mengajari. Kemudian hadir seseorang yang selalu membantu saya. Kami pernah menjadi cerita, lalu berakhir dengan ending yang baik, dan sekarang menjadi seseorang yang hanya bisa disebut sebagai teman.</p>
+      <p>Dulunya saya tidak mampu menangani semuanya sendirian, tetapi saya punya dia. Di situlah kesalahan saya: <strong>saya terlalu bergantung kepadanya</strong>. Sampai tiba hari dimana saya diminta untuk berjalan sendiri. Saya tidak mampu. Rasanya berat. Saya kembali <em>drop</em>, seakan merasakan ketidakadilan dunia bagi masyarakat menengah. Namun...</p>
+      <p>Dia pernah berkata:</p>
+      <blockquote>“Jangan bergantung ke aku terus, kamu harus belajar sendiri. Biar ketika aku gaada, kamu bisa melakukannya sendiri.”</blockquote>
+      <p>Kata-kata itu menusuk sekali, seolah menghancurkan tatanan rumah yang susah payah dibangun. Tetapi saya mengerti niat baiknya. Hari demi hari saya makin terpuruk karena sebuah perkataan yang sebenarnya baik untuk hidup saya. Saya bahkan pernah berpikir untuk mengakhiri semuanya karena ketidakmampuan saya.</p>
+      <p>Setelah melewati masa suram itu, saya memutuskan bahwa saya hidup bukan untuk siapa pun. Sehingga saya memegang sebuah prinsip:</p>
+      <blockquote>“Jika tidak ingin hidup untuk diri sendiri, maka hiduplah untuk Allah.”</blockquote>
+      <p>Berat, bukan?</p>
+      <p>Karena itu adalah tanggung jawab yang besar...</p>
+      <p>Namun harus saya tepati untuk bertahan...</p>
+    </article>
+
+    <!-- BAB 6-->
+    <article id="bab5">
+      <span class="tag w5">Bab 5 · Mulai Kembali</span>
+      <h2>Bangkit, Sekali Lagi</h2>
+      <div class="sub">Bukan tak pernah jatuh, hanya memilih untuk bangun lagi.</div>
+      <p>Setelah memegang prinsip itu, saya masih bisa jatuh, salah, malu, bahkan stres berkali-kali. Namun kini, semua itu bukan lagi alasan untuk menyerah. Saya selalu berkata kepada diri sendiri:</p>
+      <blockquote>“Saya masih mampu, jika Allah tetap membiarkan saya hidup.”</blockquote>
+      <p>Saya tahu saya tidak sebaik orang lain, tetapi saya ingin menjadi lebih baik, mulai hari ini dan seterusnya. Saya percaya Tuhan selalu baik, bahkan masih memberi saya kehidupan di tengah ribuan kesalahan yang telah saya lakukan.</p>
+      <p>Perlahan tapi pasti, saya mencoba bangkit. Saya berusaha memahami apapun tentang informatika, walaupun belum sepenuhnya. Namun saya tidak menyerah. Saya mengingat kembali alasan saya berkuliah: ingin belajar <code>hacking</code> dan pergi ke Jepang.</p>
+      <p>Ketika tiba saatnya memilih peminatan, ada CID yang berfokus pada desain dan CNS yang berfokus pada <code>cyber</code>. Saya tidak bisa memilih CNS karena keterbatasan laptop. Meskipun begitu, saya mencoba untuk belajar sendiri dan bangkit sendiri. Kini, lewat jalan yang saya pilih yaitu CID, pemahaman saya tentang desain sudah jauh berkembang. CNS? Jangan ditanya. Saya tetap sulit untuk memahaminya. Tapi apalah daya, yang penting saya tidak menyerah dan saya bisa mencoba lagi dan lagi.</p>
+      <p>Saat ini saya mencoba mendaftar magang di kategori <code>cyber</code>. Saya belum mengetahui semuanya dan belum mahir mengenai cyber, tetapi semangat saya tidak berbohong. Saya belum tahu apakah akan diterima atau tidak. Namun, Tuhan tahu yang terbaik bagi hamba-Nya bukan? Maka, saya hanya bisa berusaha dan berdoa.</p>
+    </article>
+
+    <!-- BAB 7-->
+    <article id="bab6">
+      <span class="tag w6">Bab 6 · Informatika</span>
+      <h2>Berdamai dengan Pilihan</h2>
+      <div class="sub">Jalan yang dulu disesali, kini dijalani dengan senang hati.</div>
+      <p>Dulu saya pernah menyesal masuk jurusan ini. Karena sulitnya tugas bahkan projek yang harus dibuat dan diselesaikan. Sekarang tidak lagi. Meskipun sulit, saya tetap senang karena ini jurusan yang saya inginkan dan pilihan saya. Saya tidak berharap banyak, hanya ingin memahami bagaimana teknologi bekerja.</p>
+      <p>Saya belajar mulai dari logika program sampai membuat aplikasi. Terkadang, lagi dan lagi saya terhalang oleh laptop yang tidak cukup kuat, sehingga saya hanya bisa mengandalkan teman dan AI. Walaupun tidak bisa membuka aplikasinya, saya tetap percaya diri mengirimkan tugas, karena saya tahu laptop saya tidak mampu.</p>
+      <p>Kini saya mulai belajar kembali dan mencoba mempraktikkannya sendiri:</p>
+      <ul class="daftar">
+        <li>Membuat web</li>
+        <li>Membuat aplikasi android</li>
+        <li>Menyusun portofolio</li>
+        <li>Membuat CV</li>
+        <li>Merangkai kata untuk dokumentasi</li>
+        <li>Bertahan hidup</li>
+        <li>Mecoba memulai apa yang ingin dimulai</li>
+      </ul>
+      <p>Sampai saat ini saya masih bertahan.</p>
+      <p>Karena menyerah bukanlah solusi dikala ribuan badai yang datang.</p>
+
+      <section class="pelajaran">
+        <h3>Pelajaran Berharga dari Perjalanan Ini</h3>
+        <ol>
+          <li>
+            <strong>Bertanya bukanlah aib.</strong>
+            <span>Dengan bertanya, saya mampu bertahan.</span>
+          </li>
+          <li>
+            <strong>Dibantu boleh, bergantung jangan.</strong>
+            <span>Jadikan bantuan sebagai jalan menuju pemahaman.</span>
+          </li>
+          <li>
+            <strong>Keterbatasan boleh memperlambat langkah.</strong>
+            <span>Namun, selalu ada hal kecil yang dapat dicoba. Bersiaplah untuk memulai.</span>
+          </li>
+        </ol>
+      </section>
+    </article>
+
+    <!-- kata kata penutup -->
+    <section class="kata-kata">
+      <p>Pada akhirnya, masa lalu tidak dapat diubah, bukan?</p>
+      <p>Maka, berusahalah yang terbaik demi masa depan yang lebih baik.</p>
+      <p class="sorot">Kejarlah bintang, seperti kamu mengejar bayangan dirimu di masa depan.</p>
+      <span>Laila</span>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p class="penutup">Saya belum tiba di tujuan. Namun, langkah ini belum berhenti sama sekali.</p>
+    <p>Terima kasih telah membaca.<br><strong>Sayonara :3</strong></p>
+    <p class="penulis">Ditulis oleh Laila · Mahasiswi Teknik Informatika.</p>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const tombol = document.getElementById('tema');
+    const bar = document.getElementById('bar');
+
+    function pakaiTema(tema) {
+      root.dataset.theme = tema;
+      tombol.textContent = tema === 'dark' ? 'Mode Terang' : 'Mode Gelap';
+    }
+
+    let temaAwal = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    try {
+      temaAwal = localStorage.getItem('tema') || temaAwal;
+    } catch (e) {}
+    pakaiTema(temaAwal);
+    
+    tombol.addEventListener('click', () => {
+      const temaBaru = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      pakaiTema(temaBaru);
+      try {
+        localStorage.setItem('tema', temaBaru);
+      } catch (e) {}
+    });
+
+    addEventListener('scroll', () => {
+      const maks = root.scrollHeight - root.clientHeight;
+      bar.style.width = (maks ? (scrollY / maks) * 100 : 0) + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>
